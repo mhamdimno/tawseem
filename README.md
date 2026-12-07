@@ -41,7 +41,7 @@ flowchart TB
     subgraph SOL["Tawseem — the FDE solution (integration/)"]
         CONN["connectors.py<br/>read-only: HIMS CSV + mailbox API"]
         READER["ai.py · reader agent<br/>🧠 DeepSeek V4.1 Flash (tokenharbor)<br/>→ validated JSON + confidence + source quote"]
-        RULES["rules.py · match &amp; decide<br/>⚙️ deterministic"]
+        RULES["rules.py · match and decide<br/>⚙️ deterministic"]
         DEN["denials.py · denial &amp; recovery<br/>⚙️ deterministic"]
         POST["reconcile/post<br/>🔒 human approval gate + audit"]
         DASH["dashboard.py<br/>KPIs · denial worklist · audit trail"]
