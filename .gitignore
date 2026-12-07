@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+output/
+data/
+database/
+.env
+.env.local
+demo/insurers/sent.json
+mail_portal/storage/maildir/
+notebooks/*.pdf
+.DS_Store

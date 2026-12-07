@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ANMG HIMS v5.0 - Claim Reconciliation</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="page">
+  <div id="hms" data-crumb="Home &raquo; Insurance &raquo; Claim Reconciliation"></div>
+  <div class="main">
+    <h2>Claim Reconciliation (Tawseem)</h2>
+    <div class="box steps-box">
+      <b>Step 1</b> Import the payers' settlement letters &nbsp;&raquo;&nbsp; <b>Step 2</b> Read &amp; match them to claims
+      &nbsp;&raquo;&nbsp; <b>Step 3</b> Check the results &amp; the denial intelligence &nbsp;&raquo;&nbsp; <b>Step 4</b> Approve &amp; post to the Claims Register<br>
+      <span class="small">Letters are read automatically by Tawseem. Amounts and contractual/recoverable decisions follow the
+        hospital's rules; the recovery estimate uses demo heuristics (see Evaluation). Appeal letters are drafts: check them before sending.
+        <b>Nothing reaches the register until you press Post.</b></span>
+    </div>
+
+    <fieldset>
+      <legend>Step 1: Import settlement letters</legend>
+      <p><button class="btn" id="mailbox">Import from billing mailbox</button>
+        <span class="small">Reads the NEW payer e-mails (body and PDF attachments) in billing@alnoor-medical.sa (already processed ones are skipped) and matches them to the claims in this HIMS.</span></p>
+      <p id="status" class="small"></p>
+    </fieldset>
+
+    <div id="results" hidden>
+      <h2>Step 2 &amp; 3: Results</h2>
+      <table class="grid" id="summary"></table>
+      <p>Show: <select id="show">
+        <option value="NEW">New this run</option><option value="">All claims</option><option value="UNFAIR_CUT">Recoverable deduction</option>
+        <option value="FAIR_CUT">Contractual deduction</option><option value="PAID_FULL">Paid in full</option>
+        <option value="NO_LETTER">No letter read</option><option value="IN_HMS">Already settled in HIMS</option></select></p>
+      <div style="overflow-x:auto">
+      <table class="grid">
+        <tr><th>Claim</th><th>Patient (HIMS)</th><th>Payer</th><th>Name on letter</th><th>Matched by</th><th>Conf.</th>
+          <th>Billed (SAR)</th><th>Paid (SAR)</th><th>Deduction (SAR)</th><th>Reason</th><th>Denial</th><th>Recoverable</th>
+          <th>Est. recovery (SAR)</th><th>Result</th><th>Source</th></tr>
+        <tbody id="rows"></tbody>
+      </table>
+      </div>
+
+      <fieldset>
+        <legend>Step 4: Approve &amp; post to Claims Register</legend>
+        <p>Writes paid amount, deduction, reason and result into each matched claim that is still SUBMITTED (status: AUTO-RECONCILED).
+          Claims already settled, by hand or earlier, are never overwritten. Every post is written to the audit trail.</p>
+        <button class="btn" id="post">Post to Claims Register</button> <span id="posted"></span>
+      </fieldset>
+    </div>
+  </div>
+  <div class="footer">ANMG HIMS v5.0 (build 2025.01) &middot; Claim Reconciliation module (powered by Tawseem)</div>
+</div>
+<script src="hms.js"></script>
+<script src="reconcile.js"></script>
+</body>
+</html>

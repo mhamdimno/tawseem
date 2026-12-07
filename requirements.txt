@@ -1,0 +1,12 @@
+flask
+aiosmtpd
+pandas
+fpdf2
+
+pypdf
+pydantic
+pydantic-ai-slim[openai,openrouter]
+ipykernel
+python-dotenv
+pytest
+pytest-cov

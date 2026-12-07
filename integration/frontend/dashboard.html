@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ANMG HIMS v5.0 - Operations Dashboard</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="page">
+  <div id="hms" data-crumb="Home &raquo; Analytics &raquo; Operations Dashboard"></div>
+  <div class="main">
+    <h2>Operations Dashboard</h2>
+    <div class="box">
+      Cross-branch view of insurance-claims reconciliation across <b>Riyadh Main</b>, <b>Jeddah</b> and <b>Dammam</b>.
+      Figures are computed from the HIMS database; recovery is estimated with <b>demo heuristics</b> (not a guarantee).
+      <span class="small" id="updated"></span>
+    </div>
+
+    <div class="kpi-grid" id="kpis"></div>
+
+    <h3>Recovery by branch</h3>
+    <table class="grid" id="branches"></table>
+
+    <h3>By payer</h3>
+    <table class="grid" id="payers"></table>
+
+    <h3>Denial mix <span class="small">(deductions by denial code)</span></h3>
+    <table class="grid" id="mix"></table>
+
+    <h3>Denial &amp; recovery worklist <span class="small">(highest expected recovery first; a human decides every action)</span></h3>
+    <div style="overflow-x:auto">
+      <table class="grid">
+        <tr><th>Claim</th><th>Patient</th><th>Branch</th><th>Payer</th><th>Deduction (SAR)</th><th>Reason</th>
+          <th>Denial code</th><th>Recoverability</th><th>Recommended action</th><th>Est. recovery (SAR)</th><th>Appeal by</th></tr>
+        <tbody id="denials"></tbody>
+      </table>
+    </div>
+
+    <h3>Audit trail <span class="small">(who changed what, when)</span></h3>
+    <div style="overflow-x:auto">
+      <table class="grid">
+        <tr><th>When</th><th>Actor</th><th>Action</th><th>Claim</th><th>Detail</th></tr>
+        <tbody id="audit"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer">ANMG HIMS v5.0 (build 2025.01) &middot; Operations Dashboard (Tawseem)</div>
+</div>
+<script src="hms.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

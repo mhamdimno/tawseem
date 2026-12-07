@@ -1,0 +1,28 @@
+{
+ "dataset": "synthetic_saudi_claims",
+ "seed": 2026,
+ "metrics": {
+  "dataset_size": 120,
+  "extraction_accuracy": null,
+  "matching_accuracy": 1.0,
+  "denial_accuracy": 1.0,
+  "classification_accuracy": 1.0,
+  "financial_correctness": 1.0,
+  "recoverable_detection": {
+   "true_positives": 65,
+   "false_positives": 0,
+   "false_negatives": 0,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "processing_time_ms": 199.24,
+  "ms_per_claim": 1.66,
+  "human_review_rate": 0.5417,
+  "potential_recovery_sar": 1996000
+ },
+ "notes": [
+  "All data is synthetic; results do not represent real patients or payers.",
+  "Recovery and appeal-window values are demo heuristics, not CHI regulations.",
+  "Financial correctness is verified deterministically, never by an LLM."
+ ]
+}

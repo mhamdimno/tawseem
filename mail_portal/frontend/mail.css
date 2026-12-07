@@ -1,0 +1,227 @@
+/* =============================================================================
+   ANMG Mail — 2026 glass webmail
+   A separate system from HIMS, with its own frosted-glass look.
+   Frontend only.
+   ========================================================================== */
+:root {
+  --fg: #0b1220;
+  --muted: #5a6b82;
+  --line: rgba(13, 28, 54, .10);
+  --line-strong: rgba(13, 28, 54, .16);
+  --accent: #2563eb;
+  --accent-2: #7c3aed;
+  --glass: rgba(255, 255, 255, .60);
+  --glass-2: rgba(255, 255, 255, .74);
+  --stroke: rgba(255, 255, 255, .68);
+  --shadow-sm: 0 4px 16px -10px rgba(9, 30, 66, .40);
+  --shadow: 0 20px 55px -24px rgba(9, 30, 66, .48);
+  --grad: linear-gradient(120deg, #2563eb, #4f46e5 55%, #7c3aed);
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--fg);
+  font: 14px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Inter,
+        "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: #0b6fb8; }
+.small { font-size: 12px; color: var(--muted); }
+
+.mail-page {
+  background:
+    radial-gradient(50rem 34rem at 6% -10%, #c7d2fe 0%, transparent 56%),
+    radial-gradient(46rem 36rem at 106% -6%, #bae6fd 0%, transparent 52%),
+    radial-gradient(48rem 40rem at 60% 118%, #ddd6fe 0%, transparent 56%),
+    linear-gradient(165deg, #f7fafc 0%, #eef2f9 55%, #e9eef6 100%);
+  background-attachment: fixed;
+}
+
+/* ------------------------------------------------------------------ top ---- */
+.mail-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  color: var(--fg);
+  background: var(--glass-2);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 1px solid var(--stroke);
+  box-shadow: var(--shadow-sm);
+}
+.mail-top b {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.mail-top .brand-dot {
+  width: 30px; height: 30px;
+  border-radius: 9px;
+  display: grid; place-items: center;
+  color: #fff; font-size: 15px; font-weight: 800;
+  background: var(--grad);
+  box-shadow: 0 10px 20px -12px rgba(79, 70, 229, .95);
+}
+.mail-top #me { color: var(--muted); font-size: 12.5px; }
+.mail-top a {
+  margin-left: auto;
+  float: none;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: #2a3b54;
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .62);
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow-sm);
+  transition: filter .15s var(--ease);
+}
+.mail-top a:hover { filter: brightness(1.04); }
+
+/* --------------------------------------------------------------- layout ---- */
+.mail {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 18px;
+  padding: 18px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+}
+.folders {
+  width: auto;
+  background: var(--glass);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 10px;
+  position: sticky;
+  top: 78px;
+}
+.folders a {
+  display: block;
+  padding: 9px 13px;
+  border-radius: 11px;
+  color: #20304a;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background .15s var(--ease), transform .15s var(--ease);
+}
+.folders a:hover { background: rgba(255, 255, 255, .72); transform: translateX(2px); }
+.folders a.on {
+  color: #fff;
+  background: var(--grad);
+  font-weight: 650;
+  box-shadow: 0 12px 24px -14px rgba(79, 70, 229, .95);
+}
+.folders a.on:hover { background: var(--grad); filter: brightness(1.06); transform: none; }
+.folders p { padding: 8px 2px 2px; margin: 0; }
+
+.mail-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* --------------------------------------------------------------- list ------ */
+.list-wrap {
+  max-height: 54vh;
+  overflow-y: auto;
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  background: var(--glass-2);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+.mail-list { width: 100%; border-collapse: separate; border-spacing: 0; }
+.mail-list th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  text-align: left;
+  background: rgba(255, 255, 255, .82);
+  border-bottom: 1px solid var(--line-strong);
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  color: #41546f;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.mail-list td { padding: 11px 14px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.mail-list tbody tr:last-child td { border-bottom: 0; }
+.mail-list tr.unread td { font-weight: 700; color: #0b1220; }
+.mail-list tbody tr:hover td { background: rgba(255, 255, 255, .6); }
+.mail-list tbody tr.unread td:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 2px;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .16);
+}
+
+/* -------------------------------------------------------------- preview ---- */
+.preview {
+  border: 1px solid var(--stroke);
+  border-top: 1px solid var(--stroke);
+  border-radius: 16px;
+  padding: 18px 20px;
+  background: var(--glass-2);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: var(--shadow);
+  min-height: 220px;
+}
+.preview h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -.01em;
+}
+.preview p { margin: 8px 0; }
+.preview iframe {
+  width: 100%;
+  height: 320px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.attach {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, .7);
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  padding: 7px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 760px) {
+  .mail { grid-template-columns: 1fr; }
+  .folders { position: static; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
