@@ -17,6 +17,8 @@ deployment.*
 > See **[docs/SCOPE.md](docs/SCOPE.md)** for the exact scope and **[docs/SECURITY.md](docs/SECURITY.md)** for the
 > demo's limitations. Any resemblance to real organisations or individuals is coincidental.
 
+<img src="docs/images/social-preview.png" alt="Tawseem — AI insurance-claims reconciliation for a fictional Saudi hospital network (FDE portfolio demo, synthetic data)." width="100%">
+
 ---
 
 This repository is a hospital network's IT setup **as it works today**: an old billing system (the HIMS), the
@@ -66,6 +68,8 @@ flowchart TB
 
 **Reading the chart:** 🧠 = the LLM (reading only) · ⚙️ = deterministic code (all money/decisions) · 🔒 = a human
 approves before anything is written. The LLM never computes amounts and never writes to the HIMS.
+
+<img src="docs/images/architecture.png" alt="Tawseem architecture: payer emails flow through a mail portal and an LLM reader into deterministic rules and a denial engine, then a human approval gate writes audited settlements to the HIMS and an operations dashboard." width="100%">
 
 ---
 
@@ -239,6 +243,10 @@ pie showData
 
 > Generated from the live Operations Dashboard (`GET /api/dashboard`) after one AI reconciliation + human approval.
 > Values vary by run; they are a synthetic demonstration, not a client result.
+
+### Operations dashboard (live capture)
+
+<img src="docs/images/dashboard.png" alt="Tawseem operations dashboard showing 30 claims reconciled, SAR 283,200 deducted, SAR 143,010 estimated recovery, denial mix and per-branch recovery (synthetic demo data)." width="760">
 
 ## 7. What is simulated vs. genuinely implemented
 
